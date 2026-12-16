@@ -1,6 +1,6 @@
 import { useState } from "react";
-import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
+import api from "../services/api";
 
 const Login = () => {
     const navigate = useNavigate();
@@ -27,8 +27,8 @@ const Login = () => {
         setLoading(true);
 
         try {
-            const response = await axios.post(
-                "http://localhost:5000/api/auth/login",
+            const response = await api.post(
+                "/auth/login",
                 formData
             );
 
@@ -131,7 +131,6 @@ const Login = () => {
     );
 };
 
-
 const styles = {
     container: {
         minHeight: "100vh",
@@ -215,6 +214,5 @@ const styles = {
         fontWeight: "600"
     }
 };
-
 
 export default Login;
